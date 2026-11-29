@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:25:38Z",
+  "generated_at": "2026-11-29T04:57:56Z",
   "marketplace": "www.amazon.co.jp",
   "product_data_status": "fresh",
   "items": {
@@ -26,6 +26,11 @@
     "4274087018": {
       "image_url": "https://m.media-amazon.com/images/I/51UCucROS6L._SL500_.jpg",
       "image_width": 350,
+      "image_height": 500
+    },
+    "4274200477": {
+      "image_url": "https://m.media-amazon.com/images/I/51HsKNmVTbL._SL500_.jpg",
+      "image_width": 349,
       "image_height": 500
     },
     "4274206432": {
