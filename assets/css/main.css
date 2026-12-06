@@ -39,6 +39,25 @@ html, body {
 a { color: var(--brand); text-decoration: none; }
 a:hover { color: var(--brand-dark); text-decoration: underline; }
 
+/* 文・一覧・表の中で、文字だけで示すリンクには下線を引く（2026-12-06）。
+   前は説明の文・参考文献・入力欄のヒントの中のリンクが、色以外の印がなく、ほかの文と見分けにくかった。
+   ヘッダー・パンくず・フッター・目次・カード・ボタンのように、形でリンクと分かる部品には引かない。
+   クラスの無い a を、文の入れ物の中で選ぶ。更新情報と「よく使われているツール」の一覧は、前から薄い下線がある */
+.tool-page p a:not([class]),
+.tool-page li a:not([class]),
+.tool-page td a:not([class]),
+.paper-link-list a,
+.doc-page p a:not([class]),
+.doc-page p a.ext,
+.doc-page .qa a:not([class]),
+.doc-page ul:not(.info-list) li a:not([class]),
+.doc-page ul:not(.info-list) li a.ext,
+.info-more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 button { font-family: inherit; cursor: pointer; }
 
 
@@ -353,9 +372,11 @@ textarea:focus-visible {
   font-size: 15px;
   font-weight: 600;
   color: var(--brand);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-.cat-empty-back:hover { text-decoration: underline; }
+.cat-empty-back:hover { text-decoration-thickness: 1px; }
 
 /* ===== Info columns ===== */
 .info-section {
