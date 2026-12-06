@@ -1605,12 +1605,14 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
 @media (max-width: 900px) {
   .profile-links { grid-template-columns: 1fr; }
 }
+/* 横長のロゴも正方形のロゴと同じ幅に収め、左右の端をそろえる。欄いっぱいに広げると左の空きだけが無くなる */
 .profile-link-logo {
   grid-column: 1;
   grid-row: 1 / span 3;
   align-self: center;
   width: 88px;
   height: 64px;
+  padding: 0 12px;
   object-fit: contain;
   display: block;
 }
@@ -1653,7 +1655,7 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
   .profile-header { gap: 16px; }
   .profile-avatar { width: 72px; height: 72px; }
   .profile-links li { grid-template-columns: 64px minmax(0, 1fr); gap: 2px 14px; }
-  .profile-link-logo { width: 64px; height: 56px; }
+  .profile-link-logo { width: 64px; height: 56px; padding: 0 4px; }
 }
 
 /* ===== Doc page (about / privacy / faq / terms / disclaimer) ===== */
