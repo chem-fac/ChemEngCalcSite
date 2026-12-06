@@ -32,6 +32,8 @@ html, body {
   background: var(--bg);
   line-height: 1.8;
   font-size: 16px;
+  /* 句読点やかっこを詰めない。既定の詰め方では、閉じかっこで終わる文にリンクや数式などの区切りがあると、区切りから後ろが丸ごと次の行へ送られ、右に空白ができる */
+  text-spacing-trim: space-all;
 }
 
 a { color: var(--brand); text-decoration: none; }
@@ -39,7 +41,6 @@ a:hover { color: var(--brand-dark); text-decoration: underline; }
 
 button { font-family: inherit; cursor: pointer; }
 
-h1, h2 { word-break: auto-phrase; }
 
 /* キーボード操作のときの現在地。マウス操作では出さない */
 a:focus-visible,
@@ -117,7 +118,6 @@ textarea:focus-visible {
   color: var(--text-sub);
   margin: 0 0 20px;
   max-width: 40em;
-  word-break: auto-phrase;
 }
 .search {
   display: flex;
@@ -248,7 +248,6 @@ textarea:focus-visible {
 .cat-link-body { min-width: 0; }
 .cat-link-name {
   display: block;
-  word-break: auto-phrase;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.5;
@@ -262,7 +261,6 @@ textarea:focus-visible {
 }
 .cat-link-desc {
   display: block;
-  word-break: auto-phrase;
   margin-top: 2px;
   font-size: 13px;
   line-height: 1.65;
@@ -323,7 +321,6 @@ textarea:focus-visible {
   line-height: 1.7;
   color: var(--text-sub);
   margin: 0;
-  max-width: 44em;
 }
 .tool-list-arrow {
   color: var(--text-sub);
@@ -1426,7 +1423,6 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
   margin: 10px 0 0;
   display: grid;
   gap: 8px;
-  max-width: 720px;
 }
 .paper-link-list li {
   position: relative;
@@ -1455,7 +1451,9 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
   line-height: 1.5;
 }
 .paper-link-list a {
-  display: inline-block;
+  /* 文の中に並べる。箱（inline-block）にすると、長い題が欄の幅いっぱいの箱になり、後ろの「（著者版PDF）」が
+     次の行へ送られて右が空いた（2026-12-06） */
+  display: inline;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text);
@@ -1581,12 +1579,9 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
 }
 .profile-bio {
   margin: 0;
-  word-break: auto-phrase; /* 語の途中で折り返さない（エンジニアリ／ング など） */
-  text-wrap: pretty;
   line-height: 1.85;
   color: var(--text);
   font-size: 16px;
-  max-width: 40em;
 }
 .profile-links {
   list-style: none;
@@ -1650,7 +1645,6 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
 .profile-link:hover { color: var(--brand-dark); text-decoration-color: var(--brand-dark); }
 .profile-link-desc {
   grid-column: 2;
-  word-break: auto-phrase;
   font-size: 13px;
   color: var(--text-sub);
   line-height: 1.5;
@@ -1691,7 +1685,6 @@ details.table-toggle[open] > summary { border-bottom: 1px solid var(--border); }
 .doc-page p {
   margin: 0 0 14px;
   font-size: 16px;
-  max-width: 40em;
 }
 .doc-page ul {
   padding-left: 22px;
@@ -2278,7 +2271,6 @@ body.has-share-bottom .site-footer { padding-bottom: 64px; }
   list-style: none;
   padding-left: 0;
   margin: 10px 0 0;
-  max-width: 720px;
 }
 .reference-block .paper-link-list li {
   margin: 0;
@@ -2383,8 +2375,7 @@ input[type="number"] {
   margin: 0;
   /* 1文なのでデスクトップでは1行に収める（44em=638px だと 709px 必要な文が2行に割れる） */
   max-width: 54em;
-  /* 折り返すときは句読点で切る（「絞り／込めます」のような語中改行を防ぐ） */
-  word-break: keep-all;
+  /* 行の右端まで使って折り返す（文節で折る指定は、行の右に空白を作るので2026-12-06に外した） */
   overflow-wrap: break-word;
 }
 
@@ -2745,7 +2736,7 @@ html:not(.js) .ta-js-only { display: none; }
 .value-figure .vf-panel { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .value-figure .vf-panel[hidden] { display: none; }
 .value-figure .vf-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
-.value-figure figcaption { flex: 1 1 260px; font-size: 13px; line-height: 1.75; color: var(--text-sub); max-width: 40em; }
+.value-figure figcaption { flex: 1 1 260px; font-size: 13px; line-height: 1.75; color: var(--text-sub); }
 .value-figure .vf-panel-note { font-size: 14px; line-height: 1.75; color: var(--text-sub); margin: 6px 0 0; max-width: 400px; }
 .value-figure .vf-panel-note .sym, .value-figure figcaption .sym { font-family: "Times New Roman", "Noto Serif JP", serif; font-style: italic; color: var(--text); }
 .vf-svg text { font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
