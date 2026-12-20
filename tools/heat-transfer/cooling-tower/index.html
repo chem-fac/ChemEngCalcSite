@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冷却塔（クーリングタワー）の蒸発量・補給水量の計算 | 化学工学計算支援ツール</title>
+  <meta name="description" content="冷却塔（クーリングタワー）で蒸発する水の量と補給水量を、循環水量・入口と出口の水温・外気の温度と湿度から計算します。塔内の空気の温度と湿度の変化を追うPoppe法で、夏と冬の違いも求めます。">
+  <meta name="keywords" content="冷却塔, クーリングタワー, 冷水塔, 蒸発量, 蒸発損失, 補給水量, ブロー水量, 濃縮倍数, Poppe法, Merkel, 湿球温度, L/G, cooling tower, evaporation loss, makeup water">
+  <link rel="canonical" href="https://tools.chem-fac.com/tools/heat-transfer/cooling-tower/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="化学工学計算支援ツール">
+  <meta property="og:title" content="冷却塔（クーリングタワー）の蒸発量・補給水量の計算 | 化学工学計算支援ツール">
+  <meta property="og:description" content="冷却塔（クーリングタワー）で蒸発する水の量と補給水量を、循環水量・入口と出口の水温・外気の温度と湿度から計算します。塔内の空気の温度と湿度の変化を追うPoppe法で、夏と冬の違いも求めます。">
+  <meta property="og:url" content="https://tools.chem-fac.com/tools/heat-transfer/cooling-tower/">
+  <meta property="og:image" content="https://tools.chem-fac.com/assets/img/og/tools-heat-transfer-cooling-tower.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@chem_fac">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"冷却塔の蒸発量と補給水量","url":"https://tools.chem-fac.com/tools/heat-transfer/cooling-tower/","applicationCategory":"EngineeringApplication","operatingSystem":"Any","description":"冷却塔（クーリングタワー）で蒸発する水の量と補給水量を、循環水量・入口と出口の水温・外気の温度と湿度から計算します。塔内の空気の温度と湿度の変化を追うPoppe法で、夏と冬の違いも求めます。","inLanguage":"ja","isAccessibleForFree":true,"keywords":"冷却塔, クーリングタワー, 冷水塔, 蒸発量, 蒸発損失, 補給水量, ブロー水量, 濃縮倍数, Poppe法, Merkel, 湿球温度, L/G, cooling tower, evaporation loss, makeup water","about":"伝熱","author":{"@type":"Person","name":"かねまる","url":"https://chem-fac.com/about-chemfac/"},"dateModified":"2026-12-20"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/icon-512.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\\\[',right:'\\\\]',display:true},{left:'$',right:'$',display:false},{left:'\\\\(',right:'\\\\)',display:false}]});"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MQ7VEMWHY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-7MQ7VEMWHY');
+  </script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="../../../" class="logo">
+        <img src="../../../assets/img/logo.png" alt="化学工学計算支援ツール">
+        化学工学計算支援ツール
+      </a>
+      <nav class="site-nav">
+        <a href="../../../tools/">ツール一覧</a>
+        <a href="../../../updates/">更新情報</a>
+        <a href="../../../faq/">よくある質問</a>
+        <a href="../../../support/">支援する</a>
+        <a href="../../../contact/">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page tool-page-wide">
+
+    <nav class="breadcrumb">
+      <a href="../../../">ホーム</a>
+      <span class="sep">›</span>
+      <a href="../">伝熱</a>
+      <span class="sep">›</span>
+      <span class="current">冷却塔の蒸発量と補給水量</span>
+    </nav>
+
+    <section class="tool-hero tool-hero-simple">
+      <div class="tool-hero-content">
+        <span class="cat-tag" data-cat="heat-transfer">伝熱</span>
+        <h1>冷却塔の蒸発量と補給水量</h1>
+        <p class="tool-subcopy">循環水量と水温、外気の温度と湿度から、冷却塔で蒸発する水の量と補給する水の量を計算します。塔の中で空気が水から熱と水分を受け取っていく変化を追うので、夏と冬の違いも分かります。</p>
+      </div>
+    </section>
+
+    <section class="calc-card calc-card-stacked calc-card-stacked-input-grid" id="calculator">
+      <div class="calc-grid">
+
+        <div class="calc-pane calc-input-pane">
+          <h2>入力</h2>
+        <!-- value-figure -->
+        <figure class="value-figure input-row-full" data-cat="heat-transfer"><div class="vf-panels"><div class="vf-panel"><svg class="vf-svg" width="400" height="272" viewBox="0 0 400 272" role="img" aria-label="向流式の冷却塔：入口水温 T_w,in、出口水温 T_w,out、外気温度 T_a と湿度、風量 G、循環水量 L" xmlns="http://www.w3.org/2000/svg"><rect x="174" y="34" width="60" height="26" class="vf-column"/><line x1="182" y1="47" x2="226" y2="47" class="vf-eq"/><circle cx="204" cy="47" r="3" class="vf-eq"/><polyline points="204,34 204,8" class="vf-flow"/><polygon points="204,8 207.2,16 200.8,16" class="vf-flowhead"/><text x="214" y="18" class="vf-note" text-anchor="start">出口空気</text><text x="166" y="51" class="vf-note" text-anchor="end">ファン</text><rect x="140" y="60" width="128" height="180" class="vf-column"/><line x1="148" y1="76" x2="268" y2="76" class="vf-distrib"/><polyline points="164,79 164,91" class="vf-flowthin"/><polygon points="164,91 160.8,83 167.2,83" class="vf-flowhead"/><polyline points="204,79 204,91" class="vf-flowthin"/><polygon points="204,91 200.8,83 207.2,83" class="vf-flowhead"/><polyline points="244,79 244,91" class="vf-flowthin"/><polygon points="244,91 240.8,83 247.2,83" class="vf-flowhead"/><polyline points="392,76 270,76" class="vf-flow"/><polygon points="270,76 278,72.8 278,79.2" class="vf-flowhead"/><g class="vf-g" data-for="Twi"><text x="282" y="58" class="vf-sym" text-anchor="start"><tspan>T</tspan><tspan class="vf-sub" dy="0.32em">w,in</tspan></text><text x="324" y="58.0" class="vf-name">入口水温</text></g><g class="vf-g" data-for="L"><text x="282" y="98" class="vf-sym" text-anchor="start"><tspan>L</tspan></text><text x="296" y="98.0" class="vf-name">循環水量</text></g><line x1="253.0" y1="100.0" x2="267.0" y2="114.0" class="vf-pack"/><line x1="239.0" y1="100.0" x2="267.0" y2="128.0" class="vf-pack"/><line x1="225.0" y1="100.0" x2="267.0" y2="142.0" class="vf-pack"/><line x1="211.0" y1="100.0" x2="267.0" y2="156.0" class="vf-pack"/><line x1="197.0" y1="100.0" x2="257.0" y2="160.0" class="vf-pack"/><line x1="183.0" y1="100.0" x2="243.0" y2="160.0" class="vf-pack"/><line x1="169.0" y1="100.0" x2="229.0" y2="160.0" class="vf-pack"/><line x1="155.0" y1="100.0" x2="215.0" y2="160.0" class="vf-pack"/><line x1="141.0" y1="100.0" x2="201.0" y2="160.0" class="vf-pack"/><line x1="141.0" y1="114.0" x2="187.0" y2="160.0" class="vf-pack"/><line x1="141.0" y1="128.0" x2="173.0" y2="160.0" class="vf-pack"/><line x1="141.0" y1="142.0" x2="159.0" y2="160.0" class="vf-pack"/><line x1="141.0" y1="156.0" x2="145.0" y2="160.0" class="vf-pack"/><rect x="141" y="100" width="126" height="60" class="vf-packbox"/><text x="280" y="134" class="vf-note" text-anchor="start">充填材</text><polyline points="16,182 138,182" class="vf-flow"/><polygon points="138,182 130,185.2 130,178.8" class="vf-flowhead"/><polyline points="392,182 270,182" class="vf-flow"/><polygon points="270,182 278,178.8 278,185.2" class="vf-flowhead"/><g class="vf-g" data-for="Ta"><text x="16" y="138" class="vf-sym" text-anchor="start"><tspan>T</tspan><tspan class="vf-sub" dy="0.32em">a</tspan></text><text x="42" y="138.0" class="vf-name">外気温度</text></g><g class="vf-g" data-for="hum"><text x="16" y="168" class="vf-sym" text-anchor="start"><tspan>φ, T</tspan><tspan class="vf-sub" dy="0.32em">wb</tspan></text><text x="74" y="168.0" class="vf-name">湿度</text></g><g class="vf-g" data-for="G"><text x="282" y="170" class="vf-sym" text-anchor="start"><tspan>G</tspan></text><text x="302" y="170.0" class="vf-name">風量</text></g><polyline points="204,200 204,166" class="vf-flowthin"/><polygon points="204,166 207.2,174 200.8,174" class="vf-flowhead"/><rect x="141" y="206" width="126" height="33" class="vf-liq"/><line x1="141" y1="206" x2="267" y2="206" class="vf-surf"/><text x="204" y="228" class="vf-note" text-anchor="middle">水槽</text><polyline points="138,224 16,224" class="vf-flow"/><polygon points="16,224 24,220.8 24,227.2" class="vf-flowhead"/><g class="vf-g" data-for="Two"><text x="16" y="248" class="vf-sym" text-anchor="start"><tspan>T</tspan><tspan class="vf-sub" dy="0.32em">w,out</tspan></text><text x="64" y="248.0" class="vf-name">出口水温</text></g></svg></div></div><figcaption><span class="sym">T<sub>w,in</sub></span> は塔の上で散水する水、<span class="sym">T<sub>w,out</sub></span> は冷えて水槽から出る水の温度です。外気は下の取り入れ口から入り、充填材の中を水と逆向きに上がってファンから出ます。<span class="sym">G</span> は左右から入る空気を合わせた量です。</figcaption></figure>
+        <!-- /value-figure -->
+
+          <div class="input-row">
+            <label for="L">循環水量 <span class="sym">L</span></label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="L" step="any" placeholder="例：100">
+              <select id="L_unit" aria-label="循環水量の単位">
+                <option value="m3h">m³/h</option>
+                <option value="Lmin">L/min</option>
+                <option value="th">t/h</option>
+              </select>
+            </div>
+            <p class="hint">冷却塔に送る水の量です。体積は出口水温での水の密度で質量に換算します。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="Twi">入口水温 <span class="sym">T<sub>w,in</sub></span></label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="Twi" step="any" placeholder="例：37">
+              <span class="unit-label">°C</span>
+            </div>
+            <p class="hint">冷却塔に入る温かい水の温度です。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="Two">出口水温 <span class="sym">T<sub>w,out</sub></span></label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="Two" step="any" placeholder="例：32">
+              <span class="unit-label">°C</span>
+            </div>
+            <p class="hint">冷却塔で冷えて出ていく水の温度です。外気の湿球温度より高い値にします。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="Ta">外気温度 <span class="sym">T<sub>a</sub></span></label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="Ta" step="any" placeholder="例：33">
+              <span class="unit-label">°C</span>
+            </div>
+            <p class="hint">冷却塔が吸い込む空気の温度（乾球温度）です。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="hum_kind">湿度の入れ方</label>
+            <div class="input-group">
+              <select id="hum_kind">
+                <option value="rh">相対湿度</option>
+                <option value="twb">湿球温度</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label for="hum" id="hum_label">外気の相対湿度 <span class="sym">φ</span></label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="hum" step="any" placeholder="例：60">
+              <span class="unit-label" id="hum_unit">%</span>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label for="G">風量 <span class="sym">G</span>（任意）</label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="G" step="any" placeholder="空欄なら L/G＝1.0">
+              <select id="G_unit" aria-label="風量の単位">
+                <option value="m3min">m³/min</option>
+                <option value="m3h">m³/h</option>
+                <option value="kgh">kg/h（乾き空気）</option>
+              </select>
+            </div>
+            <p class="hint">冷却塔の仕様の風量です。体積は外気の状態の値として換算します。空欄なら水と空気の質量比 L/G を 1.0 とします。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="P">大気圧 <span class="sym">P</span>（任意）</label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="P" step="any" placeholder="空欄なら 101.325">
+              <span class="unit-label">kPaA</span>
+            </div>
+            <p class="hint">標高の高い場所で使うときに入力します。</p>
+          </div>
+
+          <div class="input-row">
+            <label for="N">濃縮倍数 <span class="sym">N</span>（任意）</label>
+            <div class="input-group">
+              <input type="number" inputmode="decimal" id="N" step="any" placeholder="例：4">
+              <span class="unit-label">-</span>
+            </div>
+            <p class="hint">循環水に溶けた塩類の濃さが補給水の何倍かを表す値です。空欄なら補給水量を計算しません。</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="calc-btn">計算する</button>
+            <button class="btn btn-ghost" id="reset-btn">リセット</button>
+          </div>
+
+          <div id="error" class="error-msg" style="display:none;"></div>
+        </div>
+
+        <div class="calc-pane calc-result-pane">
+          <h2>計算結果</h2>
+          <div id="result-area">
+            <div class="placeholder">入力値を入れて「計算する」を押してください</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="explain-block">
+      <h2>計算式</h2>
+      <p>冷却塔では、水の熱が空気へ移って水が冷えます。熱の移り方は、水が蒸発して水蒸気として運ぶ形と、空気の温度を上げる形の2つです。蒸発量は、この2つへの熱の分かれ方で決まります。</p>
+      <h3>熱収支だけで見積もる場合</h3>
+      <p>熱をすべて蒸発で運ぶとした見積もりです。夏の日中は実際の蒸発量に近く、冬は空気の温度を上げる分だけ実際の方が少なくなります。</p>
+      <div class="math-block">$$ Q = L\,c_{pw}\,(T_{w,in} - T_{w,out}) $$</div>
+      <div class="math-block">$$ E_Q = \frac{Q}{\lambda} $$</div>
+      <h3>Poppe 法で求める場合</h3>
+      <p>Poppe 法では、塔の中を高さで細かく区切り、区切りごとに水が失う熱の分かれ方から蒸発する水の量を求めて、下から上へ足し合わせます。</p>
+      <p>区切りの中で水が失う熱は、蒸発の熱と、空気の温度を上げる熱の和です。水面にふれた空気は水温で飽和しているので、その絶対湿度 $w_{s,w}$ とまわりの空気の絶対湿度 $w$ の差が大きいほど、水はよく蒸発します。空気の温度を上げる熱の大きさを決めるのは、水温 $T_w$ と空気の温度 $T_a$ の差です。どちらの熱も、区切りの中で水と空気がふれる面積 $dA$ と、移りやすさを表す物質移動係数 $h_d$ に比例します。</p>
+      <div class="math-block">$$ L_w\,c_{pw}\,dT_w = h_d\,dA\,D $$</div>
+      <div class="math-block">$$ D = (w_{s,w} - w)\,\lambda + Le_f\,c_{pma}\,(T_w - T_a) $$</div>
+      <p>$D$ の1つ目の項が蒸発の熱、2つ目の項が空気の温度を上げる熱にあたります。ルイス係数 $Le_f$ は、熱の移りやすさと水分の移りやすさの比で、空気と水ではおよそ 0.9 です。冬は $T_a$ が低く2つ目の項が大きくなるので、蒸発に回る熱の割合が小さくなります。外気が水より温かいときはこの項が負になり、外気の熱も蒸発に使われます。蒸発した水の量は、空気の絶対湿度の増え分と同じです。</p>
+      <div class="math-block">$$ G\,dw = h_d\,dA\,(w_{s,w} - w) $$</div>
+      <p>$G\,dw$ の式を $L_w\,c_{pw}\,dT_w$ の式で割ると、塔の大きさや充填材の性能を表す $h_d\,dA$ が消えます。このツールに塔の寸法の入力が無いのは、このためです。下の式を出口水温から入口水温まで積み上げて出口空気の絶対湿度 $w_{out}$ を求め、蒸発量を出します。</p>
+      <div class="math-block">$$ \frac{dw}{dT_w} = \frac{c_{pw}\,(L_w/G)\,(w_{s,w} - w)}{D} $$</div>
+      <div class="math-block">$$ E = G\,(w_{out} - w_{in}) $$</div>
+      <p>$Le_f = 1$ と置き、蒸発で水が減る分を無視したものが、化学工学便覧などにある Merkel の式です。計算では、$D$ の2つの項を比エンタルピーの差で書いた式を使います。空気が飽和を超えて霧を含む区間は、霧の水も含めた式に切り替えます。</p>
+      <h3>補給水量とブロー水量</h3>
+      <p>循環水に溶けた塩類の収支から求めます。ブロー水量には飛散で失われる水を含みます。</p>
+      <div class="math-block">$$ M = E\,\frac{N}{N - 1}, \qquad B = \frac{E}{N - 1} $$</div>
+      <ul class="symbol-list">
+        <li>$Q$：熱負荷［W］</li>
+        <li>$L$：循環水量［kg/s］</li>
+        <li>$c_{pw}$：水の比熱［J/(kg·K)］</li>
+        <li>$T_{w,in}$・$T_{w,out}$：入口水温・出口水温［°C］</li>
+        <li>$\lambda$：水の蒸発潜熱［J/kg］</li>
+        <li>$E$：蒸発量［kg/s］</li>
+        <li>$E_Q$：熱収支だけで見積もった蒸発量［kg/s］</li>
+        <li>$L_w$：塔内の水の量（蒸発した分だけ下ほど少ない）［kg/s］</li>
+        <li>$T_w$：塔内の水温［°C］</li>
+        <li>$T_a$：塔内の空気の温度（入口では外気温度）［°C］</li>
+        <li>$G$：乾き空気の流量［kg/s］</li>
+        <li>$w$：塔内の空気の絶対湿度（霧の水を含む）［kg/kg］</li>
+        <li>$w_{s,w}$：水温で飽和した空気の絶対湿度［kg/kg］</li>
+        <li>$w_{in}$・$w_{out}$：入口・出口の空気の絶対湿度［kg/kg］</li>
+        <li>$h_d$：物質移動係数［kg/(m²·s)］</li>
+        <li>$dA$：区切りの中で水と空気がふれる面積［m²］</li>
+        <li>$D$：区切りの中で水が失う熱を $h_d\,dA$ で割った値［J/kg］</li>
+        <li>$c_{pma}$：湿り空気の比熱（乾き空気 1 kg あたり）［J/(kg·K)］</li>
+        <li>$Le_f$：ルイス係数（Bosnjakovic の式で求める）［-］</li>
+        <li>$M$：補給水量［kg/s］</li>
+        <li>$B$：ブロー水量［kg/s］</li>
+        <li>$N$：濃縮倍数［-］</li>
+      </ul>
+    </section>
+
+    <section class="explain-block">
+      <h2>外気の条件ごとの蒸発量の目安</h2>
+      <table class="regime-table">
+        <thead>
+          <tr><th>外気</th><th class="num">熱収支の見積もりに対する比 $E/E_Q$</th><th class="num">蒸発量［m³/h］</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>夏の日中（33 °C、湿球温度 27 °C）</td><td class="num">0.96</td><td class="num">0.82</td></tr>
+          <tr><td>夏の平均的な日（27 °C、相対湿度 75 %）</td><td class="num">0.86</td><td class="num">0.74</td></tr>
+          <tr><td>春・秋（15 °C、相対湿度 65 %）</td><td class="num">0.79</td><td class="num">0.68</td></tr>
+          <tr><td>冬（5 °C、相対湿度 50 %）</td><td class="num">0.74</td><td class="num">0.64</td></tr>
+          <tr><td>冬の寒い日（0 °C、相対湿度 60 %）</td><td class="num">0.72</td><td class="num">0.62</td></tr>
+        </tbody>
+      </table>
+      <p>このツールで、循環水量 100 m³/h・入口水温 37 °C・出口水温 32 °C・L/G＝1.0 として計算した値です。熱収支だけの見積もりは 0.86 m³/h です。外気が水より温かいと、比が 1 を超えることがあります。</p>
+    </section>
+
+    <section class="explain-block notes-block">
+      <h2>適用範囲と注意事項</h2>
+      <p>向流式の冷却塔を、水温と外気の条件が変わらない定常の状態として計算します。</p>
+      <ul>
+        <li><strong>風量が分からないとき</strong>：風量による蒸発量の違いは、夏は数%以内です。冬にファンを絞って水温を保つ運転では L/G＝1.0 の値より多くなり、外気が 0〜−10 °C なら最大で1割ほどです。</li>
+        <li><strong>直交流式の冷却塔</strong>：空気が水の流れを横切る形なので、結果は目安です。</li>
+        <li><strong>補給水量</strong>：濃縮倍数は循環水と補給水の塩類の濃さの比（電気伝導率の比など）で、水処理で管理している値を入れます。</li>
+        <li><strong>0 °C を下回る外気</strong>：相対湿度は水に対する値として扱います。充填材や水槽の凍結は扱いません。</li>
+      </ul>
+    </section>
+
+    <section class="explain-block reference-block">
+      <h2>参考資料</h2>
+      <a href="https://link.amazon/B034YtjaA" class="reference-card" data-asin="4621083880" target="_blank" rel="noopener nofollow sponsored">
+        <div class="ref-image" aria-hidden="true"></div>
+        <div class="ref-body">
+          <span class="ref-tag">便覧</span>
+          <p class="ref-title">改訂七版 化学工学便覧</p>
+          <p class="ref-meta">化学工学会 編集 / 丸善出版</p>
+          <span class="ref-cta">Amazonで見る</span>
+        </div>
+      </a>
+      <ul class="paper-link-list">
+        <li><a href="https://scholar.sun.ac.za/handle/10019.1/1476" target="_blank" rel="noopener">A critical evaluation and refinement of the performance prediction of wet-cooling towers</a><br><span class="paper-meta">J.C. Kloppers, PhD thesis, Stellenbosch University, 2003。付録 A（湿り空気と水の物性の式）、付録 B（Poppe 法の式 B.15・B.24〜B.47）</span></li>
+      </ul>
+    </section>
+
+    <section class="related">
+      <h3>関連ツール</h3>
+      <div class="related-grid">
+        <a href="../../moisture/humid-air/" class="related-card">
+          <span class="small">調湿・乾燥</span>
+          湿球温度・湿り空気状態量
+        </a>
+        <a href="../heat-duty/" class="related-card">
+          <span class="small">伝熱</span>
+          熱量・熱収支
+        </a>
+        <a href="../utility/" class="related-card">
+          <span class="small">伝熱</span>
+          冷却水・蒸気・熱媒油の必要量
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>サイトについて</h4>
+        <ul>
+          <li><a href="../../../about/">当サイトについて</a></li>
+          <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サポート</h4>
+        <ul>
+          <li><a href="../../../contact/">お問い合わせ</a></li>
+          <li><a href="../../../faq/">よくある質問</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>その他</h4>
+        <ul>
+          <li><a href="../../../terms/">利用規約</a></li>
+          <li><a href="../../../disclaimer/">免責事項</a></li>
+        </ul>
+      </div>
+      <div class="footer-brand">
+        <a href="../../../" class="logo">
+          <img src="../../../assets/img/logo.png" alt="化学工学計算支援ツール">
+          化学工学計算支援ツール
+        </a>
+        <div class="footer-copy">© 2026 <a href="https://chem-fac.com/about-chemfac/">ケムファク</a></div><p class="footer-follow">新しいツールと、執筆中の化学工学の本のお知らせは<a href="https://x.com/chem_fac" data-follow="x">X（@chem_fac）</a>で発信しています。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/cooling-tower.js"></script>
+  <script src="../../../assets/js/value-figure.js"></script>
+<script src="../../../assets/js/share.js"></script>
+  <script src="../../../assets/js/calc-utils.js"></script>
+  <script src="../../../assets/js/references.js"></script>
+</body>
+
+</html>

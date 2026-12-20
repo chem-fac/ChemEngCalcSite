@@ -122,6 +122,12 @@
       keywords: ["蒸気表", "飽和蒸気", "飽和水", "比容積", "比エンタルピー", "蒸発潜熱", "比エントロピー", "h_fg", "IAPWS", "スチームテーブル", "蒸気物性", "ボイラ", "ゲージ圧", "絶対圧", "飽和温度", "飽和圧力", "steam table", "saturated steam"]
     },
     {
+      title: "冷却塔の蒸発量と補給水量",
+      url: "tools/heat-transfer/cooling-tower/",
+      category: "伝熱",
+      keywords: ["冷却塔", "クーリングタワー", "冷水塔", "蒸発量", "蒸発損失", "補給水量", "ブロー水量", "濃縮倍数", "Poppe法", "Merkel", "湿球温度", "L/G", "cooling tower", "evaporation loss", "makeup water"]
+    },
+    {
       title: "物性・熱力学（カテゴリ）",
       url: "tools/properties/",
       category: "カテゴリ",
