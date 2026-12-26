@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:49:37Z",
+  "generated_at": "2026-12-26T10:08:55Z",
   "marketplace": "www.amazon.co.jp",
   "product_data_status": "fresh",
   "items": {
@@ -21,6 +21,11 @@
     "4062575833": {
       "image_url": "https://m.media-amazon.com/images/I/51DgSSGENEL._SL500_.jpg",
       "image_width": 323,
+      "image_height": 500
+    },
+    "4130420658": {
+      "image_url": "https://m.media-amazon.com/images/I/51cTxwBhWiL._SL500_.jpg",
+      "image_width": 351,
       "image_height": 500
     },
     "4254122438": {
@@ -583,10 +588,20 @@
       "image_width": 352,
       "image_height": 500
     },
+    "4864870233": {
+      "image_url": "https://m.media-amazon.com/images/I/51WnukYYYQL._SL500_.jpg",
+      "image_width": 355,
+      "image_height": 500
+    },
     "4864873259": {
       "image_url": "https://m.media-amazon.com/images/I/51IGjiTjZmL._SL500_.jpg",
       "image_width": 354,
       "image_height": 500
+    },
+    "4865020829": {
+      "image_url": "https://m.media-amazon.com/images/I/01MKUOLsA5L._SL500_.gif",
+      "image_width": 60,
+      "image_height": 40
     },
     "4865942963": {
       "image_url": "https://m.media-amazon.com/images/I/51rODQrQRYL._SL500_.jpg",
